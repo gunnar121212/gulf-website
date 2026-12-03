@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const SITE = "https://gulf.is";
 // Host for the share image and other absolute image links
 const IMG_HOST = SITE;
-const LINKEDIN = "https://www.linkedin.com/in/gunnarulfars/";
+const LINKEDIN = "https://www.linkedin.com/in/gunnarulfarsson/";
 const src = readFileSync(new URL("./src/index.html", import.meta.url), "utf8");
 
 const META = {
