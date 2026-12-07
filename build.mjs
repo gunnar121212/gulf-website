@@ -24,9 +24,9 @@ const META = {
   en: {
     path: "/en/",
     locale: "en_GB",
-    title: "GULF advisory | Gunnar Úlfarsson, economist",
+    title: "GULF ráðgjöf, economic advisory | Gunnar Úlfarsson",
     description:
-      "GULF advisory: independent economic analysis and strategy consulting for companies and public bodies in Iceland. Founded by economist Gunnar Úlfarsson.",
+      "GULF ráðgjöf is an independent advisory firm offering economic analysis and strategy consulting for companies and public bodies in Iceland. Founded by economist Gunnar Úlfarsson.",
     orgDescription:
       "Independent economic analysis and strategy consulting for companies and public bodies in Iceland.",
     jobTitle: "Economist and consultant",
@@ -54,7 +54,7 @@ function jsonLd(lang) {
       "@type": "ProfessionalService",
       "@id": `${SITE}/#gulf`,
       name: "GULF ráðgjöf",
-      alternateName: ["GULF", "GULF advisory"],
+      alternateName: ["GULF"],
       url: `${SITE}/`,
       logo: { "@type": "ImageObject", url: `${IMG_HOST}/assets/img/logo-512.png`, width: 512, height: 512 },
       image: `${IMG_HOST}/assets/img/og-image.jpg`,
@@ -156,11 +156,6 @@ function build(lang, test = false) {
   h = h.replace(`data-set="${lang}">`, `data-set="${lang}" aria-current="true">`);
 
   if (lang === "en") {
-    // English wordmark: GULF with ADVISORY in place of RÁÐGJÖF
-    h = h.replace(
-      'src="/assets/img/gulf-wordmark-white.svg" alt="GULF ráðgjöf"',
-      'src="/assets/img/gulf-wordmark-white-en.svg" alt="GULF advisory"',
-    );
     for (const [is, en] of Object.entries(ATTR_EN)) h = h.split(`"${is}"`).join(`"${en}"`);
   } else {
     // Visitors who picked English before are sent to the English page
